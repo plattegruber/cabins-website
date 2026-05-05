@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
 	import { scrollToSection } from '$lib/scroll.svelte';
 
 	let scrollY = $state(0);
@@ -26,7 +27,7 @@
 	<div
 		aria-hidden="true"
 		class="absolute inset-0 bg-cover bg-[center_30%] opacity-[0.58] will-change-transform"
-		style="background-image: url('/assets/photo_red_hoodie.jpg'); filter: grayscale(0.45) contrast(1.18) brightness(0.65); transform: {photoTransform}; transform-origin: center 30%;"
+		style="background-image: url('{base}/assets/photo_red_hoodie.jpg'); filter: grayscale(0.45) contrast(1.18) brightness(0.65); transform: {photoTransform}; transform-origin: center 30%;"
 	></div>
 
 	<!-- Red gel light -->

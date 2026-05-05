@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { base } from '$app/paths';
+</script>
+
 <section
 	id="about"
 	class="relative grid items-center gap-12 border-t border-paper bg-bone px-6 py-24 text-ink md:grid-cols-[0.8fr_1.2fr] md:gap-20 md:px-12 md:py-32 lg:px-16 lg:py-[140px]"
@@ -21,7 +25,7 @@
 	>
 		<div
 			class="absolute inset-0 bg-cover bg-[center_25%]"
-			style="background-image: url('/assets/photo_red_hoodie.jpg'); filter: grayscale(0.55) contrast(1.2) brightness(0.7);"
+			style="background-image: url('{base}/assets/photo_red_hoodie.jpg'); filter: grayscale(0.55) contrast(1.2) brightness(0.7);"
 		></div>
 		<div
 			aria-hidden="true"
