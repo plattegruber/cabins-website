@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* =========================================================================
+   CABINS — Design tokens (Tailwind v4 @theme)
+   Colors, type, spacing, motion. Tokens become Tailwind utilities.
+   ========================================================================= */
+
+@theme {
+	/* Core palette — Cabins lives in deep black with a single signature red.
+	   Treat the red as a stage light, not a fill — small hits, big impact. */
+	--color-ink: #0a0807;
+	--color-ink-soft: #14110f;
+	--color-ink-2: #1f1a17;
+	--color-char: #2a2421;
+
+	--color-bone: #f2ede6;
+	--color-paper: #e8e1d6;
+	--color-cream: #ddd3c4;
+	--color-dust: #a89e90;
+	--color-fog: #6b635a;
+
+	--color-red: #ff3d24;
+	--color-red-deep: #c42814;
+	--color-red-glow: #ff6a4d;
+	--color-ember: #e85a2b;
+	--color-amber: #d97a2b;
+
+	/* Type families */
+	--font-display: 'Anton', 'Oswald', 'Impact', sans-serif;
+	--font-display-alt: 'Oswald', 'Anton', 'Impact', sans-serif;
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-serif: 'Instrument Serif', 'Times New Roman', serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	/* Motion — slow, considered, never bouncy. Think tape decks, not springs. */
+	--ease-out-cabins: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--ease-in-cabins: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+	--ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Animations */
+	--animate-cabins-pulse: cabins-pulse 2.4s ease-in-out infinite;
+	--animate-cabins-eq-0: cabins-eq-0 0.7s ease-in-out infinite alternate;
+	--animate-cabins-eq-1: cabins-eq-1 0.8s ease-in-out infinite alternate;
+	--animate-cabins-eq-2: cabins-eq-2 0.9s ease-in-out infinite alternate;
+	--animate-cabins-eq-3: cabins-eq-0 1s ease-in-out infinite alternate;
+}
+
+/* Hairline border tokens (rgba on bone) — exposed as CSS vars for use in arbitrary values */
+:root {
+	--border-1: rgba(242, 237, 230, 0.1);
+	--border-2: rgba(242, 237, 230, 0.18);
+}
+
+/* Theme variants registered for the accent CSS var so it can be tweaked at runtime if desired */
+:root {
+	--accent: var(--color-red);
+}
+
+@keyframes cabins-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.55;
+		transform: scale(0.85);
+	}
+}
+@keyframes cabins-eq-0 {
+	0% {
+		height: 30%;
+	}
+	100% {
+		height: 100%;
+	}
+}
+@keyframes cabins-eq-1 {
+	0% {
+		height: 60%;
+	}
+	100% {
+		height: 25%;
+	}
+}
+@keyframes cabins-eq-2 {
+	0% {
+		height: 45%;
+	}
+	100% {
+		height: 90%;
+	}
+}
+
+/* =========================================================================
+   Base — site-wide defaults that can't be expressed cleanly with utilities.
+   ========================================================================= */
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	html,
+	body {
+		background: var(--color-ink);
+		color: var(--color-bone);
+		font-family: var(--font-sans);
+		font-size: 16px;
+		line-height: 1.55;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	body {
+		margin: 0;
+		overflow-x: hidden;
+	}
+
+	::-webkit-scrollbar {
+		width: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--color-ink);
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--color-char);
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--color-red);
+	}
+
+	::selection {
+		background: var(--color-red);
+		color: var(--color-ink);
+	}
+
+	/* prevent layout shift from input autofill */
+	input:-webkit-autofill {
+		-webkit-text-fill-color: var(--color-bone);
+		-webkit-box-shadow: 0 0 0 100px var(--color-ink-soft) inset;
+		transition: background-color 5000s ease-in-out 0s;
+	}
+}
+
+/* =========================================================================
+   Utilities — design-system-specific helpers that are awkward as inline class
+   stacks. Keep this list short.
+   ========================================================================= */
+@utility t-vertical {
+	writing-mode: vertical-rl;
+	text-orientation: mixed;
+}
